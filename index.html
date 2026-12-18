@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HaloDae TFT Companion — Overwolf In-Game Overlay & Post-Match Analytics</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #121a2e;
+      --border: #243252;
+      --text: #e6edf7;
+      --muted: #93a4c3;
+      --accent: #38bdf8;
+      --gold: #fbbf24;
+      --green: #4ade80;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 48px 20px 64px; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 56px; flex-wrap: wrap; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.25rem; letter-spacing: 0.3px; }
+    .badge {
+      display: inline-block; padding: 4px 10px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.4);
+      color: var(--accent); font-size: 0.78rem; font-weight: 700;
+    }
+    .hero { text-align: center; max-width: 780px; margin: 0 auto 56px; }
+    .hero h1 { font-size: clamp(2rem, 4.5vw, 3.1rem); line-height: 1.15; margin: 16px 0; }
+    .hero h1 span { color: var(--gold); }
+    .hero p { color: var(--muted); font-size: 1.08rem; margin-bottom: 28px; }
+    .cta-row { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: 12px 24px; border-radius: 10px; font-weight: 700;
+      text-decoration: none; transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-primary { background: linear-gradient(135deg, #2563eb, #0284c7); color: #fff; }
+    .btn-ghost { border: 1px solid var(--border); color: var(--text); background: rgba(18,26,46,0.7); }
+    .btn:hover { transform: translateY(-1px); opacity: 0.94; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; margin-bottom: 48px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 22px;
+    }
+    .card h3 { font-size: 1.05rem; margin-bottom: 8px; color: #fff; }
+    .card p { font-size: 0.92rem; color: var(--muted); }
+
+    .mockup {
+      background: linear-gradient(180deg, #0f172a, #0b1120);
+      border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 48px;
+    }
+    .mockup-hdr {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 18px;
+      font-size: 0.9rem; color: var(--muted);
+    }
+    .mockup-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .panel {
+      background: rgba(15, 23, 42, 0.85); border: 1px solid #1e293b; border-radius: 12px; padding: 16px;
+    }
+    .panel-title { font-size: 0.85rem; font-weight: 800; color: var(--gold); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .pill {
+      padding: 4px 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 600;
+      background: #1e293b; color: #e2e8f0; border: 1px solid #334155;
+    }
+    .pill.hi { border-color: #38bdf8; color: #7dd3fc; }
+    .pill.ok { border-color: #4ade80; color: #86efac; }
+
+    .compliance {
+      background: rgba(20, 83, 45, 0.16); border: 1px solid rgba(74, 222, 128, 0.35);
+      border-radius: 14px; padding: 24px; margin-bottom: 48px;
+    }
+    .compliance h2 { font-size: 1.2rem; color: var(--green); margin-bottom: 10px; }
+    .compliance ul { padding-left: 20px; color: var(--text); font-size: 0.94rem; }
+    .compliance li { margin-bottom: 6px; }
+
+    footer {
+      border-top: 1px solid var(--border); padding-top: 24px;
+      color: var(--muted); font-size: 0.82rem;
+    }
+    footer p { margin-bottom: 10px; }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <span>⚡ HaloDae TFT Companion</span>
+      </div>
+      <span class="badge">Built for Overwolf App Store · Teamfight Tactics</span>
+    </header>
+
+    <section class="hero">
+      <span class="badge">Free · Public · 100% Informational Overlay</span>
+      <h1>Learn Meta Comps &amp; Review Your <span>Teamfight Tactics</span> Matches</h1>
+      <p>
+        HaloDae TFT Companion is a lightweight, player-facing Overwolf in-game overlay and post-match analytics companion
+        designed to help TFT players master set mechanics, item crafting, trait breakpoints, and personal performance trends.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#features">Explore Features</a>
+        <a class="btn btn-ghost" href="#compliance">Riot &amp; Overwolf Compliance</a>
+      </div>
+    </section>
+
+    <section id="features" class="grid">
+      <div class="card">
+        <h3>📋 Meta Comp &amp; Positioning Guide</h3>
+        <p>Browse curated meta compositions, frontline/backline positioning references, and champion unlock requirements directly inside a collapsible overlay.</p>
+      </div>
+      <div class="card">
+        <h3>⚔️ Item Crafting Cheat Sheet</h3>
+        <p>Quickly reference component recipes, completed item effects, and recommended item builds per champion without alt-tabbing out of the game.</p>
+      </div>
+      <div class="card">
+        <h3>✨ Trait &amp; Augment Reference</h3>
+        <p>View trait breakpoints and general augment role categories (Economy vs. Combat) to learn each TFT set faster.</p>
+      </div>
+      <div class="card">
+        <h3>📊 Post-Match Personal Analytics</h3>
+        <p>Powered by official Riot TFT APIs (ACCOUNT-V1, TFT-SUMMONER-V1, TFT-LEAGUE-V1, TFT-MATCH-V1) to track your own recent 20 matches, placements, and rank progress.</p>
+      </div>
+    </section>
+
+    <section class="mockup" aria-label="In-Game Overlay Preview">
+      <div class="mockup-hdr">
+        <strong>In-Game Informational Overlay Preview (Collapsible HUD)</strong>
+        <span>Passive Read-Only Reference · Zero Automation</span>
+      </div>
+      <div class="mockup-grid">
+        <div class="panel">
+          <div class="panel-title">Target Comp Reference</div>
+          <p style="font-size:0.86rem;color:#94a3b8;">Example late-game board outline &amp; trait breakpoints:</p>
+          <div class="pill-row">
+            <span class="pill hi">Frontline Tanks (Row 1)</span>
+            <span class="pill hi">Backline Carries (Row 4)</span>
+            <span class="pill ok">Trait Breakpoint Tracker</span>
+            <span class="pill">Unlock Requirements</span>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Item Recipe Reference</div>
+          <p style="font-size:0.86rem;color:#94a3b8;">Quick component-to-completed item lookup:</p>
+          <div class="pill-row">
+            <span class="pill">B.F. Sword + Gloves → Infinity Edge</span>
+            <span class="pill">Bow + Rod → Guinsoo's Rageblade</span>
+            <span class="pill">Belt + Vest → Sunfire Cape</span>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Post-Match History (Riot API)</div>
+          <p style="font-size:0.86rem;color:#94a3b8;">Personal match summary loaded on user opt-in:</p>
+          <div class="pill-row">
+            <span class="pill ok">Avg Placement</span>
+            <span class="pill ok">Top 4 Rate</span>
+            <span class="pill hi">Most Played Traits</span>
+            <span class="pill">Rank &amp; LP Trend</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="compliance" class="compliance">
+      <h2>Riot Games &amp; Overwolf Policy Compliance</h2>
+      <ul>
+        <li><strong>Strictly Passive Informational UI:</strong> HaloDae TFT Companion never automates gameplay, never clicks or drags inside the client, and provides no scripting or macro features. All in-game decisions and inputs are performed 100% manually by the player.</li>
+        <li><strong>Fair Play Guaranteed:</strong> Does not expose live opponent MMR, win-rates, or private lobby data during active matches.</li>
+        <li><strong>Public &amp; Free Distribution:</strong> Built for public release on the official Overwolf App Store with English and Vietnamese support.</li>
+        <li><strong>Compliant Monetization:</strong> Monetized solely through official Overwolf Ads placed in non-intrusive companion/post-match windows in accordance with Riot Games' In-Game Advertising Policies.</li>
+        <li><strong>Contact:</strong> <a href="mailto:halodae@gmail.com" style="color:#86efac;">halodae@gmail.com</a></li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>
+        <strong>Legal Disclaimer:</strong> HaloDae TFT Companion isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.
+      </p>
+      <p>&copy; 2026 HaloDae TFT Companion · Built for the Teamfight Tactics community.</p>
+    </footer>
+  </div>
+</body>
+</html>
