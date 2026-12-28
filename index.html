@@ -136,6 +136,37 @@
       background: var(--card); border: 1px solid var(--border); border-radius: 14px;
       padding: 24px; margin-bottom: 48px; overflow-x: auto;
     }
+    .showcase { margin-bottom: 52px; }
+    .showcase-list { display: flex; flex-direction: column; gap: 28px; }
+    .showcase-item {
+      display: grid; grid-template-columns: 1.35fr 1fr; gap: 24px; align-items: center;
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px;
+    }
+    .showcase-item.reverse { grid-template-columns: 1fr 1.35fr; }
+    @media (max-width: 820px) {
+      .showcase-item, .showcase-item.reverse { grid-template-columns: 1fr; }
+    }
+    .shot-wrap {
+      border-radius: 12px; overflow: hidden; border: 1px solid #2b3c63;
+      background: #090e1c; cursor: zoom-in; transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .shot-wrap:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .shot-wrap img { display: block; width: 100%; height: auto; }
+    .shot-meta .step-tag {
+      display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 800;
+      background: rgba(251, 191, 36, 0.14); color: var(--gold); border: 1px solid rgba(251, 191, 36, 0.35);
+      margin-bottom: 10px;
+    }
+    .shot-meta h3 { font-size: 1.2rem; color: #fff; margin-bottom: 10px; }
+    .shot-meta p { font-size: 0.93rem; color: var(--muted); margin-bottom: 12px; }
+    .shot-meta ul { padding-left: 18px; color: var(--text); font-size: 0.88rem; }
+    .shot-meta li { margin-bottom: 6px; }
+    .lightbox {
+      display: none; position: fixed; inset: 0; background: rgba(5, 8, 18, 0.9);
+      z-index: 9999; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 95vw; max-height: 92vh; border-radius: 12px; border: 1px solid var(--accent); box-shadow: 0 24px 80px rgba(0,0,0,0.65); }
     .compliance {
       background: rgba(20, 83, 45, 0.16); border: 1px solid rgba(74, 222, 128, 0.35);
       border-radius: 14px; padding: 24px; margin-bottom: 48px;
@@ -159,7 +190,7 @@
     <header>
       <a class="brand" href="./">⚡ HaloDae TFT Companion</a>
       <nav>
-        <a href="#features">Features</a>
+        <a href="#screenshots">Screenshots</a>
         <a href="#preview">Live UI Preview</a>
         <a href="#riot-api">Riot API Usage</a>
         <a href="#compliance">Compliance</a>
@@ -197,6 +228,70 @@
       <div class="card">
         <h3>📊 Post-Match Personal Analytics</h3>
         <p>Uses official Riot TFT APIs (ACCOUNT-V1, TFT-SUMMONER-V1, TFT-LEAGUE-V1, TFT-MATCH-V1) to let players review their own last 20 completed matches after a game ends.</p>
+      </div>
+    </section>
+
+    <section id="screenshots" class="showcase" aria-label="Visual Feature Walkthrough">
+      <h2 class="section-title">Visual Walkthrough &amp; App Screenshots</h2>
+      <p class="section-sub">Below are real UI views of HaloDae TFT Companion showing how each passive screen works inside Overwolf and after a match completes. Click any image to zoom.</p>
+
+      <div class="showcase-list">
+        <article class="showcase-item">
+          <div class="shot-wrap" onclick="openLightbox('./assets/overlay-comp-guide.png', 'In-Game Comp & Positioning Overlay')">
+            <img src="./assets/overlay-comp-guide.png" alt="HaloDae TFT Companion In-Game Meta Comp and 4x7 Positioning Overlay" loading="lazy" />
+          </div>
+          <div class="shot-meta">
+            <span class="step-tag">SCREEN 1 · IN-GAME COLLAPSIBLE OVERLAY</span>
+            <h3>Meta Team Comp &amp; 4×7 Positioning Guide</h3>
+            <p>
+              A lightweight, toggleable Overwolf overlay that lets players browse curated meta team compositions, trait breakpoints,
+              and recommended frontline/backline hex placements without leaving the TFT client.
+            </p>
+            <ul>
+              <li><strong>Strictly Read-Only:</strong> Displays static curated guides only — zero automated clicks, drags, or gameplay actions.</li>
+              <li><strong>Set Mechanics Reference:</strong> Highlights trait thresholds and core carry item synergies for faster learning.</li>
+              <li><strong>Manual Control:</strong> Players choose comps and position every unit 100% manually.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="showcase-item reverse">
+          <div class="shot-meta">
+            <span class="step-tag">SCREEN 2 · ITEM REFERENCE PANEL</span>
+            <h3>Item Crafting Cheat Sheet &amp; Champion Builds</h3>
+            <p>
+              Quickly verify component combinations (e.g., B.F. Sword + Sparring Gloves → Infinity Edge) and recommended 3-item builds
+              for Tank, AD Carry, and AP Carry champions.
+            </p>
+            <ul>
+              <li><strong>Zero Alt-Tabbing:</strong> Eliminates the need to switch windows mid-round just to check an item recipe.</li>
+              <li><strong>No Hidden Info:</strong> Uses standard public TFT item recipes and community-curated build references.</li>
+              <li><strong>Clean &amp; Non-Intrusive:</strong> Collapses to a compact corner pill whenever not needed.</li>
+            </ul>
+          </div>
+          <div class="shot-wrap" onclick="openLightbox('./assets/overlay-item-cheatsheet.png', 'Item Crafting Cheat Sheet')">
+            <img src="./assets/overlay-item-cheatsheet.png" alt="HaloDae TFT Companion Item Crafting Cheat Sheet and Champion Builds" loading="lazy" />
+          </div>
+        </article>
+
+        <article class="showcase-item">
+          <div class="shot-wrap" onclick="openLightbox('./assets/postmatch-analytics.png', 'Post-Match Personal Analytics Dashboard')">
+            <img src="./assets/postmatch-analytics.png" alt="HaloDae TFT Companion Post-Match Personal Analytics Dashboard powered by Riot API" loading="lazy" />
+          </div>
+          <div class="shot-meta">
+            <span class="step-tag">SCREEN 3 · POST-MATCH RIOT API DASHBOARD</span>
+            <h3>Post-Match Personal History &amp; Rank Analytics</h3>
+            <p>
+              After a game ends, players can opt in to review their own last 20 completed matches, average placement, Top 4 rate,
+              ranked tier progression, and final board compositions.
+            </p>
+            <ul>
+              <li><strong>Official Riot APIs Only:</strong> Powered by <code>ACCOUNT-V1</code>, <code>TFT-SUMMONER-V1</code>, <code>TFT-LEAGUE-V1</code>, and <code>TFT-MATCH-V1</code>.</li>
+              <li><strong>Strict Caching:</strong> Completed matches are cached permanently; profiles refresh at most once every 10 minutes.</li>
+              <li><strong>Fair Play:</strong> Strictly post-match personal review — no live opponent MMR or lobby scouting.</li>
+            </ul>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -335,7 +430,23 @@
     </footer>
   </div>
 
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Preview" />
+  </div>
+
   <script>
+    function openLightbox(src, alt) {
+      const lb = document.getElementById('lightbox');
+      const img = document.getElementById('lightbox-img');
+      img.src = src;
+      img.alt = alt || 'Screenshot preview';
+      lb.classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
     const COMPS = {
       pentakill: {
         title: "Pentakill Mordekaiser — Example 4×7 Positioning",
