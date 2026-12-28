@@ -3,359 +3,222 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TFT Set 19 Strategy Guides (10 In-Depth Articles) — HaloDae TFT Companion</title>
-  <style>
-    :root {
-      --bg: #0b1020;
-      --card: #121a2e;
-      --card2: #0f172a;
-      --border: #243252;
-      --text: #e6edf7;
-      --muted: #93a4c3;
-      --accent: #38bdf8;
-      --gold: #fbbf24;
-      --green: #4ade80;
-      --purple: #a78bfa;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 55%);
-      color: var(--text);
-      line-height: 1.7;
-    }
-    .wrap { max-width: 1060px; margin: 0 auto; padding: 36px 20px 72px; }
-    header {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 40px; flex-wrap: wrap; gap: 16px;
-      padding-bottom: 18px; border-bottom: 1px solid rgba(36,50,82,0.7);
-    }
-    .brand { font-weight: 800; font-size: 1.2rem; color: #fff; text-decoration: none; }
-    nav { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-size: 0.9rem; }
-    nav a { color: var(--muted); text-decoration: none; font-weight: 600; }
-    nav a:hover, nav a.active { color: #fff; }
-    .hero { text-align: center; max-width: 800px; margin: 0 auto 38px; }
-    .badge {
-      display: inline-block; padding: 4px 12px; border-radius: 999px;
-      background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.4);
-      color: var(--accent); font-size: 0.78rem; font-weight: 700; margin-bottom: 12px;
-    }
-    .hero h1 { font-size: clamp(1.9rem, 4vw, 2.75rem); line-height: 1.18; margin-bottom: 12px; }
-    .hero h1 span { color: var(--gold); }
-    .hero p { color: var(--muted); font-size: 1rem; }
-
-    .filter-bar { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
-    .fbtn {
-      padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--card); color: var(--muted); font-size: 0.83rem; font-weight: 700; cursor: pointer;
-    }
-    .fbtn.active, .fbtn:hover { background: #1d4ed8; border-color: var(--accent); color: #fff; }
-
-    .toc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(295px, 1fr)); gap: 14px; margin-bottom: 44px; }
-    .toc-card {
-      display: block; text-decoration: none; background: var(--card); border: 1px solid var(--border);
-      border-radius: 12px; padding: 16px; transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-    .toc-card:hover { transform: translateY(-2px); border-color: var(--accent); }
-    .toc-num { font-size: 0.74rem; font-weight: 800; color: var(--gold); text-transform: uppercase; letter-spacing: 0.5px; }
-    .toc-title { font-size: 0.98rem; font-weight: 700; color: #fff; margin: 4px 0 6px; }
-    .toc-sub { font-size: 0.82rem; color: var(--muted); }
-
-    .articles { display: flex; flex-direction: column; gap: 28px; }
-    article.guide {
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 28px 30px; scroll-margin-top: 24px;
-    }
-    .g-head { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
-    .g-tag {
-      display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 800;
-      background: rgba(251, 191, 36, 0.14); color: var(--gold); border: 1px solid rgba(251, 191, 36, 0.35);
-    }
-    .g-cat {
-      font-size: 0.76rem; font-weight: 700; color: var(--accent);
-      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3);
-      padding: 3px 10px; border-radius: 999px;
-    }
-    article.guide h2 { font-size: 1.38rem; color: #fff; margin-bottom: 12px; line-height: 1.3; }
-    article.guide p { color: var(--muted); font-size: 0.95rem; margin-bottom: 12px; }
-    article.guide ul { padding-left: 20px; margin-bottom: 14px; }
-    article.guide li { color: var(--text); font-size: 0.93rem; margin-bottom: 7px; }
-    .callout {
-      background: rgba(15, 23, 42, 0.85); border-left: 3px solid var(--green);
-      border-radius: 8px; padding: 12px 16px; margin-top: 10px; font-size: 0.9rem; color: #d1fae5;
-    }
-    .callout.warn { border-left-color: var(--gold); color: #fef3c7; }
-    .guide-img {
-      display: block; width: 100%; height: auto; border-radius: 12px;
-      border: 1px solid #2b3c63; margin: 14px 0 18px; cursor: zoom-in;
-      transition: transform 0.16s ease, border-color 0.16s ease;
-    }
-    .guide-img:hover { transform: translateY(-2px); border-color: var(--accent); }
-    .lightbox {
-      display: none; position: fixed; inset: 0; background: rgba(5, 8, 18, 0.9);
-      z-index: 9999; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out;
-    }
-    .lightbox.open { display: flex; }
-    .lightbox img { max-width: 95vw; max-height: 92vh; border-radius: 12px; border: 1px solid var(--accent); }
-    table { width: 100%; border-collapse: collapse; margin: 12px 0 14px; font-size: 0.88rem; }
-    th, td { text-align: left; padding: 9px 11px; border-bottom: 1px solid #1e293b; }
-    th { color: var(--accent); font-size: 0.78rem; text-transform: uppercase; }
-    td { color: var(--text); }
-
-    footer {
-      margin-top: 52px; border-top: 1px solid var(--border); padding-top: 24px;
-      color: var(--muted); font-size: 0.82rem;
-    }
-    footer p { margin-bottom: 10px; }
-    footer a { color: var(--accent); text-decoration: none; }
-    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 14px; font-weight: 600; }
-  </style>
+  <title>TFT Set 19 Strategy Guides (10 Illustrated Articles) — HaloDae TFT Companion</title>
+  <link rel="stylesheet" href="./assets/style.css" />
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <a class="brand" href="./">⚡ HaloDae TFT Companion</a>
-      <nav>
-        <a href="./">Home</a>
+  <header class="topbar">
+    <div class="topbar-in">
+      <a class="brand" href="./">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <polygon points="16,2 28,9 28,23 16,30 4,23 4,9" stroke="#C8AA6E" stroke-width="1.8" fill="#131722"/>
+          <polygon points="16,7 23,11 23,21 16,25 9,21 9,11" stroke="#0AC8B9" stroke-width="1.4" fill="rgba(10,200,185,0.12)"/>
+          <circle cx="16" cy="16" r="2.8" fill="#F0E6D2"/>
+        </svg>
+        HaloDae TFT Companion
+      </a>
+      <nav class="nav">
+        <a href="./">Overview</a>
         <a href="./guides.html" class="active">Strategy Guides (10)</a>
-        <a href="./#screenshots">Screenshots</a>
+        <a href="./#walkthrough">Screenshots</a>
         <a href="./#riot-api">Riot API</a>
-        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./privacy.html">Privacy</a>
         <a href="./terms.html">Terms</a>
       </nav>
-    </header>
+    </div>
+  </header>
 
-    <section class="hero">
-      <span class="badge">TFT Set 19 Knowledge Hub · Patch 19.2 / 19.2B / 19.2C</span>
-      <h1>10 High-Elo <span>Teamfight Tactics</span> Strategy Guides</h1>
-      <p>
-        Curated, data-backed educational guides written for TFT players to master Pure Flex tempo, economy breakpoints,
-        itemization traps, Emblem/Artifact spikes, Hero Augment pivots, and Challenger positioning.
+  <main class="container">
+    <div style="padding:48px 0 28px;border-bottom:1px solid var(--line-subtle);">
+      <span class="eyebrow">TFT Set 19 Knowledge Hub · Patch 19.2 / 19.2B / 19.2C</span>
+      <h1 class="h1" style="margin-bottom:12px;">10 Illustrated <span>TFT Strategy</span> Guides</h1>
+      <p class="lead">
+        Data-backed educational articles covering Pure Flex tempo, dynamic economy floors, itemization traps, Emblem/Artifact spikes, Hero Augment pivots, and Challenger positioning.
       </p>
-    </section>
-
-    <div class="filter-bar">
-      <button class="fbtn active" onclick="filterGuides('all', this)">All Guides (10)</button>
-      <button class="fbtn" onclick="filterGuides('fundamentals', this)">Fundamentals &amp; Econ</button>
-      <button class="fbtn" onclick="filterGuides('items', this)">Items &amp; Artifacts</button>
-      <button class="fbtn" onclick="filterGuides('augments', this)">Augments &amp; Comps</button>
-      <button class="fbtn" onclick="filterGuides('positioning', this)">Positioning &amp; Endgame</button>
     </div>
 
-    <section class="toc-grid" aria-label="Guide Index">
-      <a class="toc-card" data-cat="fundamentals" href="#guide-1"><div class="toc-num">Guide #01 · Fundamentals</div><div class="toc-title">Pure Flex Playstyle: Stage 2–4 Tempo to Stage 5 Pivot</div><div class="toc-sub">Stop hard-forcing from 2-1. Play strongest board early and pivot cleanly at 4-7+.</div></a>
-      <a class="toc-card" data-cat="items" href="#guide-2"><div class="toc-num">Guide #02 · Itemization</div><div class="toc-title">The Trio 3-Item Framework: Tank, Carry &amp; Assassin Cores</div><div class="toc-sub">Why balanced 3-item setups beat stacking damage items every single game.</div></a>
-      <a class="toc-card" data-cat="augments" href="#guide-3"><div class="toc-num">Guide #03 · Set Mechanics</div><div class="toc-title">Mastering Collab &amp; Sona Late Game (308 Top-100 Games)</div><div class="toc-sub">Use Collab as a Stage 2–3 econ engine, why 1-Collab Sona averages 1.82, and Sona BiS.</div></a>
-      <a class="toc-card" data-cat="fundamentals" href="#guide-4"><div class="toc-num">Guide #04 · Economy</div><div class="toc-title">Stage 1–4 Economy: Kennen Solo, Illaoi 70g &amp; Investment 80g</div><div class="toc-sub">Exact gold floors for early interest, Illaoi boards, Hyperpop, and Investment++.</div></a>
-      <a class="toc-card" data-cat="augments" href="#guide-5"><div class="toc-num">Guide #05 · Augments</div><div class="toc-title">Augment Category Blueprint: Economy vs. Combat vs. Recovery</div><div class="toc-sub">Optimal 3-augment recipes for Fast 9 / 5-cost 3★ vs. consistent Top 1 Tempo.</div></a>
-      <a class="toc-card" data-cat="items" href="#guide-6"><div class="toc-num">Guide #06 · Emblems &amp; Artifacts</div><div class="toc-title">S-Tier Emblem &amp; Artifact Spikes in Patch 19.2</div><div class="toc-sub">Slayer Emblem Jhin (94% Top 4), Beach Pop Yuumi, RFC Viego, and Luden's Karthus.</div></a>
-      <a class="toc-card" data-cat="items" href="#guide-7"><div class="toc-num">Guide #07 · Item Traps</div><div class="toc-title">Innate Utility Champions &amp; Common Item Traps to Avoid</div><div class="toc-sub">Malzahar MR shred, TF/Annie Anti-Heal, Senna double Mana, and why Sona skips Shojin.</div></a>
-      <a class="toc-card" data-cat="augments" href="#guide-8"><div class="toc-num">Guide #08 · Hero Augments</div><div class="toc-title">Hero Augments That Completely Redefine Champion Roles</div><div class="toc-sub">Renekton, Elise, Kennen (78% Top 4), Annie 7-Ionic, and Twin Terror Amumu setups.</div></a>
-      <a class="toc-card" data-cat="positioning" href="#guide-9"><div class="toc-num">Guide #09 · Positioning</div><div class="toc-title">7 Challenger Positioning Rules for Teamfight Tactics Set 19</div><div class="toc-sub">Solo Amumu Row 1, Twisted Fate Tango partner, Choreographer rows, and dodging Locke.</div></a>
-      <a class="toc-card" data-cat="positioning" href="#guide-10"><div class="toc-num">Guide #10 · Endgame</div><div class="toc-title">Endgame Level 8/9/10: Rolling 3★ Carries vs. 5-Cost Exodia</div><div class="toc-sub">The 50g→20g roll cycle, sub-30 HP all-in discipline, and Unlock shop odds control.</div></a>
-    </section>
+    <div class="editorial-layout">
+      <!-- Sticky Sidebar TOC -->
+      <aside class="toc-sidebar" aria-label="Guide Contents">
+        <div class="toc-sidebar-title">Table of Contents</div>
+        <a class="toc-link" data-cat="fundamentals" href="#guide-1"><span>01</span>Pure Flex → Stage 5 Pivot</a>
+        <a class="toc-link" data-cat="items" href="#guide-2"><span>02</span>Trio 3-Item Framework</a>
+        <a class="toc-link" data-cat="augments" href="#guide-3"><span>03</span>Collab &amp; Sona (308 Games)</a>
+        <a class="toc-link" data-cat="fundamentals" href="#guide-4"><span>04</span>Kennen 1-4, Illaoi 70g &amp; 80g</a>
+        <a class="toc-link" data-cat="augments" href="#guide-5"><span>05</span>Augment Category Blueprints</a>
+        <a class="toc-link" data-cat="items" href="#guide-6"><span>06</span>S-Tier Emblems &amp; Artifacts</a>
+        <a class="toc-link" data-cat="items" href="#guide-7"><span>07</span>Innate Utility &amp; Item Traps</a>
+        <a class="toc-link" data-cat="augments" href="#guide-8"><span>08</span>Hero Augment Role Flips</a>
+        <a class="toc-link" data-cat="positioning" href="#guide-9"><span>09</span>7 Challenger Positioning Rules</a>
+        <a class="toc-link" data-cat="positioning" href="#guide-10"><span>10</span>Endgame 3★ Roll &amp; Unlocks</a>
+      </aside>
 
-    <div class="articles">
-      <!-- GUIDE 1 -->
-      <article class="guide" id="guide-1" data-cat="fundamentals">
-        <div class="g-head"><span class="g-tag">GUIDE #01</span><span class="g-cat">Fundamentals &amp; Tempo</span></div>
-        <h2>Pure Flex Playstyle: Stage 2–4 Tempo to Stage 5 Endgame Pivot</h2>
-        <img class="guide-img" src="./assets/guides/guide-01.png" alt="Pure Flex Stage 2-4 Tempo to Stage 4-7 Pivot Diagram" loading="lazy" onclick="openLb(this.src)" />
-        <p>
-          One of the biggest habits separating Diamond players from Challenger players in TFT Set 19 is resisting the urge to lock a final team composition at Stage 2-1.
-          Your shop odds, natural 2★ upgrades, dropped components, and third augment are still unknown early — forcing a fixed line too early wastes gold and bleeds HP.
-        </p>
-        <ul>
-          <li><strong>Phase 1 — Pure Flex (Stage 1-2 → 4-6, Level &lt; 8):</strong> Always play your strongest upgraded frontline + backline pair regardless of endgame comp. Upgrade 2★ 1-cost and 2-cost item holders early to preserve 75+ HP entering Stage 4.</li>
-          <li><strong>The Only Early-Lock Exception:</strong> Commit early <em>only</em> when offered an S+ Hero Augment (such as Kennen, Elise, Renekton, or Annie) or a game-warping Emblem like Slayer Emblem or Beach Pop Emblem.</li>
-          <li><strong>Phase 2 — Endgame Pivot (Stage 4-7 / Level 8–9):</strong> Audit your actual completed items, all 3 augments, and natural 4-cost/5-cost pairs. Score which late-game board best matches your items: Sword + Tear naturally leans <strong>Aurora</strong> (with Alistar Protector's Vow), while Bow + Rod leans <strong>Kayle / Ashe</strong>.</li>
-        </ul>
-        <div class="callout"><strong>Key Takeaway:</strong> Treat Stage 2–4 as HP and gold preservation. Let your Stage 4-7 items and augments choose your final comp — not a predetermined script from Stage 2-1.</div>
-      </article>
+      <!-- Main Reading Column -->
+      <div>
+        <div class="filter-tabs">
+          <button class="ftab active" onclick="filterGuides('all', this)">All Guides (10)</button>
+          <button class="ftab" onclick="filterGuides('fundamentals', this)">Fundamentals &amp; Econ</button>
+          <button class="ftab" onclick="filterGuides('items', this)">Items &amp; Artifacts</button>
+          <button class="ftab" onclick="filterGuides('augments', this)">Augments &amp; Comps</button>
+          <button class="ftab" onclick="filterGuides('positioning', this)">Positioning &amp; Endgame</button>
+        </div>
 
-      <!-- GUIDE 2 -->
-      <article class="guide" id="guide-2" data-cat="items">
-        <div class="g-head"><span class="g-tag">GUIDE #02</span><span class="g-cat">Itemization</span></div>
-        <h2>The Trio 3-Item Framework: Balancing Tank, Carry &amp; Assassin Cores</h2>
-        <img class="guide-img" src="./assets/guides/guide-02.png" alt="The Trio 3-Item Framework: Tank, Carry, and Assassin Builds" loading="lazy" onclick="openLb(this.src)" />
-        <p>
-          A common late-game collapse happens when a player slams 6 offensive items and leaves their frontline with zero defensive gear.
-          In Set 19, fights are won by giving your frontline enough survivability for your backline to cast twice.
-        </p>
-        <ul>
-          <li><strong>Core 1 — Main Frontline Tank (3 Tank Items):</strong> Aim for a complete HP + Resistance trio such as <code>Warmog's Armor + Gargoyle Stoneplate + Crownguard / Spirit Visage</code>. One fully itemized 2★ 4-cost tank outperforms three 1-item tanks.</li>
-          <li><strong>Core 2 — Primary AD or AP Carry (3 Synergy Items):</strong> Combine Attack Speed/Mana generation, Crit/Damage multiplier, and Armor/MR penetration (e.g., <code>Guinsoo's + Infinity Edge + Last Whisper</code> for AD, or <code>Blue Buff/Shojin + Jeweled Gauntlet + Rabadon's/Nashor's</code> for AP).</li>
-          <li><strong>Core 3 — Secondary Fighter / Assassin (3 Bruiser/Assassin Items):</strong> Outfit your melee diver (Viego, Smeech, Yone, Ekko) with sustain + burst protection: <code>Bloodthirster + Sterak's Gage / Edge of Night + Titan's Resolve / Hand of Justice</code>.</li>
-          <li><strong>Dynamic Carousel Adaptation:</strong> If your bench already holds 2+ offensive items, immediately pivot carousel priority toward Belt, Chain Vest, and Negatron Cloak to finish your tank trio before Stage 4-5.</li>
-        </ul>
-        <div class="callout warn"><strong>Avoid Over-Stacking Utility:</strong> Never build two Anti-Heal items (Sunfire + Morello) or two MR Shred items (Ionic Spark + Void Staff) — duplicate utility wastes an entire item slot.</div>
-      </article>
+        <article class="article-card" id="guide-1" data-cat="fundamentals">
+          <div class="article-meta"><span class="idx">GUIDE 01</span><span class="cat">Fundamentals &amp; Tempo</span></div>
+          <h2>Pure Flex Playstyle: Stage 2–4 Tempo to Stage 5 Endgame Pivot</h2>
+          <img class="article-banner" src="./assets/guides/guide-01.png" alt="Pure Flex Stage 2-4 Tempo to Stage 4-7 Pivot Diagram" loading="lazy" onclick="openLb(this.src)" />
+          <p>Hard-forcing a single composition from Stage 2-1 bleeds HP whenever shops and dropped components diverge. High-elo Set 19 play separates early-game survival from late-game comp selection.</p>
+          <ul>
+            <li><strong>Phase 1 — Pure Flex (Stage 1-2 → 4-6, Level &lt; 8):</strong> Always play your strongest upgraded frontline + backline pair regardless of endgame comp. Preserve 75+ HP entering Stage 4.</li>
+            <li><strong>Early-Lock Exception:</strong> Commit early only when offered an S+ Hero Augment (Kennen, Elise, Renekton, Annie) or a game-warping Emblem (Slayer or Beach Pop).</li>
+            <li><strong>Phase 2 — Endgame Pivot (Stage 4-7 / Level 8–9):</strong> Audit completed items, all 3 augments, and 4/5-cost pairs. Sword + Tear leans <strong>Aurora</strong> (89% Top 4 at Lv9), while Bow + Rod leans <strong>Kayle / Ashe</strong> (84% Top 4).</li>
+          </ul>
+          <div class="note-box"><strong>Key Principle:</strong> Treat Stage 2–4 as HP and gold preservation. Let Stage 4-7 items and augments choose your final comp.</div>
+        </article>
 
-      <!-- GUIDE 3 -->
-      <article class="guide" id="guide-3" data-cat="augments">
-        <div class="g-head"><span class="g-tag">GUIDE #03</span><span class="g-cat">Set Mechanics</span></div>
-        <h2>Mastering Collab &amp; Sona Late Game (Data from 308 Top-100 Games)</h2>
-        <img class="guide-img" src="./assets/guides/guide-03.png" alt="Collab and Sona Late Game Statistics and Best-in-Slot Items" loading="lazy" onclick="openLb(this.src)" />
-        <p>
-          Collab is one of the most misunderstood traits in TFT Set 19. Because Collab units provide lower raw combat stats, keeping 4–5 Collab units into Stage 5 frequently leads to fast 7th–8th finishes.
-        </p>
-        <table>
-          <thead><tr><th>Late-Game Sona Configuration</th><th>Avg Placement</th><th>Top 4 Rate</th><th>Recommendation</th></tr></thead>
-          <tbody>
-            <tr><td><strong>1 Collab (Sona Solo at Lv10)</strong></td><td><strong>1.82</strong></td><td><strong>95%</strong></td><td>Optimal — drop weak Collab units for 5-cost tanks</td></tr>
-            <tr><td>3 Collab (Sona + 2 strong tanks)</td><td>1.95</td><td>90%</td><td>Strong when Collab hits Galio / K'Sante / Amumu</td></tr>
-            <tr><td>4+ Collab forced late game</td><td>2.57</td><td>Lower</td><td>Trap — too many low-value slots on board</td></tr>
-          </tbody>
-        </table>
-        <ul>
-          <li><strong>Stage 2–3 Econ Engine:</strong> Play Collab early strictly to trigger the 7-inspiration free champion copy and generate gold/2★ tempo. Pivot out as soon as you hit stronger 4-cost/5-cost boards.</li>
-          <li><strong>Best Collab Hits:</strong> 3-cost tanks (<code>Galio</code>, <code>K'Sante</code>, <code>Amumu</code>, <code>Braum</code>) fit seamlessly into almost any flexible frontline.</li>
-          <li><strong>Sona Best-in-Slot:</strong> Build <code>Adaptive Helm + Blue Buff + Jeweled Gauntlet</code>. <strong>Never build Spear of Shojin on Sona</strong> — Sona does not perform standard basic attacks to proc Shojin's on-attack mana!</li>
-        </ul>
-      </article>
+        <article class="article-card" id="guide-2" data-cat="items">
+          <div class="article-meta"><span class="idx">GUIDE 02</span><span class="cat">Itemization</span></div>
+          <h2>The Trio 3-Item Framework: Balancing Tank, Carry &amp; Assassin Cores</h2>
+          <img class="article-banner" src="./assets/guides/guide-02.png" alt="The Trio 3-Item Framework" loading="lazy" onclick="openLb(this.src)" />
+          <p>Slamming six offensive items while leaving your frontline naked causes instant late-game collapses. Aim for three complete, synergistic 3-item cores.</p>
+          <ul>
+            <li><strong>Main Frontline Tank (3 Tank Items):</strong> <code>Warmog's Armor + Gargoyle Stoneplate + Crownguard / Spirit Visage</code>. One 3-item 2★ 4-cost tank outlasts three 1-item tanks.</li>
+            <li><strong>Primary AD or AP Carry (3 Damage Items):</strong> Combine Attack Speed/Mana, Crit multiplier, and Shred/Sunder (<code>Guinsoo's + IE + LW</code> or <code>Blue Buff/Shojin + JG + Rabadon's</code>).</li>
+            <li><strong>Secondary Fighter / Assassin (3 Bruiser Items):</strong> Outfit Viego, Smeech, or Yone with <code>Bloodthirster + Sterak's Gage / Edge of Night + Titan's Resolve</code>.</li>
+            <li><strong>Dynamic Carousel Priority:</strong> Once you hold 2+ offensive items, immediately pivot carousel picks to Belt, Chain Vest, and Cloak.</li>
+          </ul>
+          <div class="note-box gold"><strong>Avoid Duplicate Utility:</strong> Never build two Anti-Heal items (Sunfire + Morello) or two MR Shred items (Ionic Spark + Void Staff).</div>
+        </article>
 
-      <!-- GUIDE 4 -->
-      <article class="guide" id="guide-4" data-cat="fundamentals">
-        <div class="g-head"><span class="g-tag">GUIDE #04</span><span class="g-cat">Economy &amp; Gold Floors</span></div>
-        <h2>Stage 1–4 Economy: Kennen Solo 1-4, Illaoi 70g &amp; Investment 80g</h2>
-        <img class="guide-img" src="./assets/guides/guide-04.png" alt="Dynamic Economy Gold Floors: Kennen 1-4, Illaoi 70g, Investment 80g" loading="lazy" onclick="openLb(this.src)" />
-        <p>
-          High-elo players don't use a single static "stay above 50g" rule — they adjust their gold floor dynamically based on specific champions, traits, and augments on their board.
-        </p>
-        <ul>
-          <li><strong>Stage 1-4 Open-Fort with Kennen:</strong> If your opener is weak and items are awkward, <code>Kennen</code> is the standout 1-cost able to solo Stage 1-4 neutral creeps reliably, letting you sell extra bench units to hit the 10g interest threshold one round earlier.</li>
-          <li><strong>The Illaoi 70g Floor Rule:</strong> Whenever you field <code>Illaoi</code> (such as in Ahri/Yuumi tempo boards) at Level ≤ 7 with healthy HP (&gt; 35), maintain a <strong>70-gold floor</strong> instead of 50g to maximize passive economy value before swapping to Nunu at Level 9.</li>
-          <li><strong>Investment+ / Investment++ (80g Floor):</strong> Always hold <strong>≥ 80 gold</strong> to harvest maximum free rerolls every round; only break below 80g when HP drops to emergency levels (≤ 30 HP) or when capping at Level 10.</li>
-          <li><strong>Hyperpop Exception:</strong> Unlike standard econ traits, Hyperpop rewards early star upgrades to accelerate pot heat — don't greed 50g so hard that you miss early 2★ tempo spikes.</li>
-          <li><strong>True Damage Side A vs. Side B:</strong> Activate <strong>Side A</strong> on strong boards to win streaks; switch to <strong>Side B</strong> on weak boards to stack aura, and scout weaker opponents before combat to flip back to Side A and avoid losing 20% stacks.</li>
-        </ul>
-      </article>
+        <article class="article-card" id="guide-3" data-cat="augments">
+          <div class="article-meta"><span class="idx">GUIDE 03</span><span class="cat">Set Mechanics</span></div>
+          <h2>Mastering Collab &amp; Sona Late Game (308 Top-100 Global Games)</h2>
+          <img class="article-banner" src="./assets/guides/guide-03.png" alt="Collab and Sona Late Game Stats" loading="lazy" onclick="openLb(this.src)" />
+          <p>Collab provides low raw combat stats late game — keeping 4–5 Collab units into Stage 5 frequently leads to fast bottom-4 finishes.</p>
+          <table class="data-table">
+            <thead><tr><th>Late-Game Sona Setup</th><th>Avg Placement</th><th>Top 4 Rate</th><th>Verdict</th></tr></thead>
+            <tbody>
+              <tr><td><strong>1 Collab (Sona Solo Lv10)</strong></td><td class="num pos">1.82</td><td class="num pos">95%</td><td>Optimal — field 5-cost tanks instead of weak Collab</td></tr>
+              <tr><td>3 Collab (Sona + 2 Tanks)</td><td class="num">1.95</td><td class="num">90%</td><td>Strong if Collab hits Galio / K'Sante / Amumu</td></tr>
+              <tr><td>4+ Collab Forced Late</td><td class="num">2.57</td><td class="num">Lower</td><td>Trap — too many low-value slots on board</td></tr>
+            </tbody>
+          </table>
+          <ul>
+            <li><strong>Stage 2–3 Econ Engine:</strong> Use Collab early solely for the 7-inspiration free unit copy and 2★ tempo, then pivot out.</li>
+            <li><strong>Sona Best-in-Slot:</strong> <code>Adaptive Helm + Blue Buff + Jeweled Gauntlet</code>. <strong>Never build Spear of Shojin on Sona</strong> because Sona does not perform normal auto-attacks.</li>
+          </ul>
+        </article>
 
-      <!-- GUIDE 5 -->
-      <article class="guide" id="guide-5" data-cat="augments">
-        <div class="g-head"><span class="g-tag">GUIDE #05</span><span class="g-cat">Augment Strategy</span></div>
-        <h2>Augment Category Blueprint: Economy vs. Combat vs. Recovery</h2>
-        <img class="guide-img" src="./assets/guides/guide-05.png" alt="3-Augment Synergy Blueprints for Fast 9 and Top 1 Tempo" loading="lazy" onclick="openLb(this.src)" />
-        <p>
-          Classifying every augment into five functional roles — <strong>Economy</strong>, <strong>Leveling</strong>, <strong>Combat</strong>, <strong>Tactical/Item</strong>, and <strong>Recovery</strong> — lets you build cohesive 3-augment synergies instead of clashing picks.
-        </p>
-        <ul>
-          <li><strong>Recipe A — Fast 9 / 5-Cost &amp; 7-Cost 3★ Cap:</strong> Augment 1 = <em>Economy</em> (or Leveling if no econ offered) → Augment 2 = <em>Recovery / Combat Sustainment</em> to stabilize Stage 3–4 HP → Augment 3 = <em>Prismatic Econ / Golden Egg / Investment++</em> to fuel Level 9–10 rolls.</li>
-          <li><strong>Recipe B — Consistent Top 1 Tempo:</strong> Augment 1 = <em>Combat</em> (immediate win-streak pressure) → Augment 2 = <em>Recovery / Healing</em> → Augment 3 = <em>Combat</em> to overpower Stage 5–6 lobbies.</li>
-          <li><strong>Handling Mismatched Games:</strong>
-            <ul>
-              <li><em>Weak Augments + Great Items:</em> Commit to the single strongest standard meta board that maximizes your BiS item trio.</li>
-              <li><em>Great Econ Augments + Awkward Items:</em> Push fast Level 9–10 and play <strong>5-Cost Exodia</strong>, where raw legendary unit strength compensates for imperfect items.</li>
-            </ul>
-          </li>
-        </ul>
-        <div class="callout"><strong>Artifact Rule in Set 19:</strong> Whenever an Artifact augment appears in Set 19, evaluate it at top priority — several Artifacts swing Top 4 rates by +20% to +35% on the right carry.</div>
-      </article>
+        <article class="article-card" id="guide-4" data-cat="fundamentals">
+          <div class="article-meta"><span class="idx">GUIDE 04</span><span class="cat">Economy &amp; Gold Floors</span></div>
+          <h2>Stage 1–4 Economy: Kennen Solo 1-4, Illaoi 70g &amp; Investment 80g</h2>
+          <img class="article-banner" src="./assets/guides/guide-04.png" alt="Dynamic Economy Gold Floors" loading="lazy" onclick="openLb(this.src)" />
+          <p>Adjust your gold floor dynamically based on your opener, active units, and economy augments rather than blindly holding 50g every match.</p>
+          <ul>
+            <li><strong>Stage 1-4 Open-Fort with Kennen:</strong> Kennen reliably solos 1-4 neutral creeps, letting you sell extra bench units to hit 10g interest one round earlier.</li>
+            <li><strong>Illaoi 70g Floor Rule:</strong> While fielding <code>Illaoi</code> at Level ≤ 7 with HP &gt; 35, hold <strong>70 gold</strong> to maximize passive economy before swapping to Nunu at Lv9.</li>
+            <li><strong>Investment+ / ++ (80g Floor):</strong> Stay ≥ 80g for maximum free rerolls; break below 80g only at emergency HP (≤ 30) or Level 10 cap.</li>
+            <li><strong>True Damage Side A / B:</strong> Run Side A on win-streak boards, Side B on weak boards, and scout before combat to flip to Side A against weaker lobbies.</li>
+          </ul>
+        </article>
 
-      <!-- GUIDE 6 -->
-      <article class="guide" id="guide-6" data-cat="items">
-        <div class="g-head"><span class="g-tag">GUIDE #06</span><span class="g-cat">Emblems &amp; Artifacts</span></div>
-        <h2>S-Tier Emblem &amp; Artifact Spikes in Patch 19.2</h2>
-        <img class="guide-img" src="./assets/guides/guide-06.png" alt="S-Tier Emblem and Artifact Combos in TFT Set 19 Patch 19.2" loading="lazy" onclick="openLb(this.src)" />
-        <p>
-          Certain Emblem and Artifact combinations in Set 19 create massive statistical outliers that justify an immediate directional pivot.
-        </p>
-        <table>
-          <thead><tr><th>Emblem / Artifact</th><th>Best Holder(s)</th><th>Why It Spikes So Hard</th></tr></thead>
-          <tbody>
-            <tr><td><strong>Slayer Emblem</strong></td><td>Jhin, Ahri</td><td>On <strong>Jhin</strong>, Top 4 rate jumps from <strong>51% → 94% (+43%)</strong> thanks to AS→AD conversion + missing-HP execute damage. Also S-tier on Ahri to pair with Yone at Lv8.</td></tr>
-            <tr><td><strong>Beach Pop Emblem</strong></td><td>Yuumi</td><td><code>Beach Pop Emblem + Jeweled Gauntlet + Rabadon's</code> turns Yuumi into a hyper-scaling late carry.</td></tr>
-            <tr><td><strong>Rapid Firecannon / Sniper's Focus</strong></td><td>Jhin, Viego, Ashe</td><td>Best Artifact for <strong>Jhin</strong> (-0.21 avg) and pushes <strong>Viego</strong> to ~<strong>90% Top 4</strong> by letting him deal melee burst safely from range.</td></tr>
-            <tr><td><strong>Luden's Tempest</strong></td><td>Karthus, Ahri</td><td>#1 Artifact for <strong>Karthus</strong> — overkill splash turns every cast into a full backline wipe.</td></tr>
-            <tr><td><strong>Titanic Hydra / Hellfire Hatchet</strong></td><td>Graves, Olaf</td><td>All 5 pellets of <strong>Graves'</strong> spell trigger on-hit effects simultaneously for explosive AoE damage.</td></tr>
-          </tbody>
-        </table>
-      </article>
+        <article class="article-card" id="guide-5" data-cat="augments">
+          <div class="article-meta"><span class="idx">GUIDE 05</span><span class="cat">Augment Strategy</span></div>
+          <h2>Augment Category Blueprints: Economy vs. Combat vs. Recovery</h2>
+          <img class="article-banner" src="./assets/guides/guide-05.png" alt="3-Augment Synergy Blueprints" loading="lazy" onclick="openLb(this.src)" />
+          <p>Grouping augments into <strong>Economy</strong>, <strong>Leveling</strong>, <strong>Combat</strong>, <strong>Tactical</strong>, and <strong>Recovery</strong> keeps your 3 picks aligned with a clear win condition.</p>
+          <ul>
+            <li><strong>Fast 9 / 5g–7g 3★ Path:</strong> Augment 1 = Economy (or Leveling) → Augment 2 = Recovery → Augment 3 = Prismatic Econ / Golden Egg / Investment++.</li>
+            <li><strong>Top 1 Tempo Path:</strong> Augment 1 = Combat → Augment 2 = Recovery → Augment 3 = Combat.</li>
+            <li><strong>Mismatched Spots:</strong> Weak Augments + Great Items → commit to the strongest standard BiS meta board. Great Econ Augments + Awkward Items → push Fast 9/10 Exodia.</li>
+          </ul>
+        </article>
 
-      <!-- GUIDE 7 -->
-      <article class="guide" id="guide-7" data-cat="items">
-        <div class="g-head"><span class="g-tag">GUIDE #07</span><span class="g-cat">Item Traps &amp; Utility</span></div>
-        <h2>Innate Utility Champions &amp; Common Item Traps to Avoid</h2>
-        <img class="guide-img" src="./assets/guides/guide-07.png" alt="Innate Utility Champions and Item Traps to Avoid" loading="lazy" onclick="openLb(this.src)" />
-        <p>
-          Knowing which champions already carry built-in Shred or Anti-Heal frees up an entire item slot for raw damage or tankiness — a huge edge in close Stage 5–6 fights.
-        </p>
-        <ul>
-          <li><strong>Malzahar = Innate MR Shred:</strong> When Malzahar is on your board, he already shreds enemy Magic Resist. <strong>Skip Void Staff and Ionic Spark</strong> and slam Rabadon's, Nashor's, or Tank HP instead.</li>
-          <li><strong>Annie, Twisted Fate &amp; Aatrox = Innate Anti-Heal:</strong> Twisted Fate's Tango buffs his nearest ally with +15% Attack Speed while applying Burn and 33% Anti-Heal — no need to waste Belt + Vest on Sunfire Cape if you already field TF or Annie.</li>
-          <li><strong>Senna Double-Mana Exception:</strong> While most carries avoid double Mana items, <strong>Senna</strong> scales rapidly with <code>Spear of Shojin + Blue Buff + Infinity Edge</code> (or <code>2× Shojin + IE</code>) to chain casts and ramp Damage Amp.</li>
-          <li><strong>Sona No-Shojin Rule:</strong> Always prioritize <code>Adaptive Helm + Blue Buff + JG</code>; avoid Shojin since Sona doesn't auto-attack normally.</li>
-          <li><strong>8-Bit Miss Fortune Breakpoint:</strong> Run <code>Infinity Edge + Last Whisper + Shojin</code> and target the high-value <strong>175,000</strong> score threshold (grants Thief's Gloves to supercharge Exodia secondary units).</li>
-        </ul>
-      </article>
+        <article class="article-card" id="guide-6" data-cat="items">
+          <div class="article-meta"><span class="idx">GUIDE 06</span><span class="cat">Emblems &amp; Artifacts</span></div>
+          <h2>S-Tier Emblem &amp; Artifact Spikes in Patch 19.2</h2>
+          <img class="article-banner" src="./assets/guides/guide-06.png" alt="S-Tier Emblem and Artifact Spikes" loading="lazy" onclick="openLb(this.src)" />
+          <table class="data-table">
+            <thead><tr><th>Emblem / Artifact</th><th>Best Holder(s)</th><th>Impact</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Slayer Emblem</strong></td><td>Jhin, Ahri</td><td>Jhin Top 4 jumps <strong>51% → 94% (+43%)</strong>; S-tier on Ahri at Lv8</td></tr>
+              <tr><td><strong>Beach Pop Emblem</strong></td><td>Yuumi</td><td><code>Beach Pop + JG + Rabadon's</code> creates a hyper-scaling late carry</td></tr>
+              <tr><td><strong>Rapid Firecannon / Sniper's Focus</strong></td><td>Jhin, Viego, Ashe</td><td>Best Artifact for Jhin (-0.21 avg); pushes Viego to <strong>90% Top 4</strong></td></tr>
+              <tr><td><strong>Luden's Tempest</strong></td><td>Karthus, Ahri</td><td>#1 Artifact for Karthus — overkill splash wipes enemy backlines</td></tr>
+              <tr><td><strong>Titanic Hydra / Hellfire Hatchet</strong></td><td>Graves, Olaf</td><td>All 5 Graves spell pellets trigger on-hit effects simultaneously</td></tr>
+            </tbody>
+          </table>
+        </article>
 
-      <!-- GUIDE 8 -->
-      <article class="guide" id="guide-8" data-cat="augments">
-        <div class="g-head"><span class="g-tag">GUIDE #08</span><span class="g-cat">Hero Augments</span></div>
-        <h2>Hero Augments That Completely Redefine Champion Roles</h2>
-        <img class="guide-img" src="./assets/guides/guide-08.png" alt="Hero Augments Changing Champion Roles: Renekton, Elise, Kennen, Annie" loading="lazy" onclick="openLb(this.src)" />
-        <p>
-          When you click a Hero Augment, the champion's standard role is often completely flipped. Building default tank items on a carry-converted unit is the #1 reason players waste strong Hero Augments.
-        </p>
-        <ul>
-          <li><strong>Renekton (Rescue Ready):</strong> Transforms from frontline tank into a high-damage Bruiser/Fighter — build AD/sustain items (<code>Bloodthirster + Titan's + Sterak's</code>), never pure tank gear.</li>
-          <li><strong>Elise (Venomous Bite):</strong> Transforms into an AP Assassin/Diver — prioritize AP crit and survivability (<code>Jeweled Gauntlet + Hand of Justice + Edge of Night</code>).</li>
-          <li><strong>Kennen (Lightning Rod):</strong> Transforms into a backline-diving AP Assassin (<strong>78% Top 4</strong>) with <code>Edge of Night + Hand of Justice + Jeweled Gauntlet</code>.</li>
-          <li><strong>Annie Hero Augment:</strong> Turns Annie into a hyper-carry riding Tibbers (<code>Jeweled Gauntlet + Shojin + Guardbreaker</code>) paired with 7 Ionic Spark frontline.</li>
-          <li><strong>Twin Terror / Double Trouble Pairs:</strong> The three highest-performing shells all pair an isolated <code>Amumu</code> duo: <em>Draven + Amumu</em>, <em>Malzahar + Alune + Amumu</em>, or <em>Viego + Briar + Garen</em>.</li>
-        </ul>
-      </article>
+        <article class="article-card" id="guide-7" data-cat="items">
+          <div class="article-meta"><span class="idx">GUIDE 07</span><span class="cat">Item Traps &amp; Utility</span></div>
+          <h2>Innate Utility Champions &amp; Common Item Traps to Avoid</h2>
+          <img class="article-banner" src="./assets/guides/guide-07.png" alt="Innate Utility Champions and Item Traps" loading="lazy" onclick="openLb(this.src)" />
+          <ul>
+            <li><strong>Malzahar (Innate MR Shred):</strong> Skip Void Staff and Ionic Spark when Malzahar is on your board.</li>
+            <li><strong>Twisted Fate, Annie &amp; Aatrox (Innate Anti-Heal):</strong> TF's Tango grants +15% AS, Burn, and 33% Anti-Heal — save Belt + Vest for raw tankiness.</li>
+            <li><strong>Senna Double-Mana Exception:</strong> <code>Spear of Shojin + Blue Buff + Infinity Edge</code> (or <code>2× Shojin + IE</code>) maximizes Senna's cast rate and Damage Amp scaling.</li>
+            <li><strong>8-Bit Miss Fortune:</strong> Run <code>IE + Last Whisper + Shojin</code> and aim for the <strong>175,000</strong> score breakpoint (Thief's Gloves reward).</li>
+          </ul>
+        </article>
 
-      <!-- GUIDE 9 -->
-      <article class="guide" id="guide-9" data-cat="positioning">
-        <div class="g-head"><span class="g-tag">GUIDE #09</span><span class="g-cat">Challenger Positioning</span></div>
-        <h2>7 Challenger Positioning Rules for Teamfight Tactics Set 19</h2>
-        <img class="guide-img" src="./assets/guides/guide-09.png" alt="Challenger 4x7 Positioning Diagram: Amumu Solo and Twisted Fate Tango" loading="lazy" onclick="openLb(this.src)" />
-        <p>
-          In late-game lobbies where boards have similar gold value, positioning alone swings fights by 2–3 placements. Memorize these 7 Set 19 rules:
-        </p>
-        <ul>
-          <li><strong>1. Isolate Amumu on Row 1:</strong> Always leave empty hexes beside Amumu at combat start to trigger his passive bonus Armor and Magic Resist.</li>
-          <li><strong>2. Pair Twisted Fate Next to Your AD Carry (Row 4):</strong> Place TF directly adjacent to Ashe, Zeri, Draven, Jinx, or Senna so Tango grants +15% Attack Speed plus Burn and Anti-Heal.</li>
-          <li><strong>3. Choreographer Row Split:</strong> Place tanks/Rakan in Rows 1–2 for Shield value; place damage carries in Rows 3–4 for Damage Amp (Nidalee can start Row 2 for faster mana since she leaps back below 50% HP).</li>
-          <li><strong>4. Dodge Locke Corner Snipes:</strong> Locke targets the farthest unit within 4 hexes (usually corner <code>r4c7</code>). Move your main carry 1–2 hexes inward and leave a cheap synergy unit in the corner as bait.</li>
-          <li><strong>5. Angle K'Sante 1 Hex Off Enemy Main Tank:</strong> Offset K'Sante by one column to knock frontline tanks aside and open a lane straight to enemy carries; keep melee carries away from enemy K'Sante.</li>
-          <li><strong>6. Solo Frontline vs. Spread Frontline:</strong> Solo-frontline your 3-item Gargoyle Stoneplate tank to maximize resistance stacks, then pull secondary melee fighters back to Row 2 so they wrap safely.</li>
-          <li><strong>7. Last-Second Opposite-Side Scout:</strong> At Stage 5+, scout the top 2 remaining opponents to keep your squishy carry away from enemy assassins and crowd-control cones.</li>
-        </ul>
-      </article>
+        <article class="article-card" id="guide-8" data-cat="augments">
+          <div class="article-meta"><span class="idx">GUIDE 08</span><span class="cat">Hero Augments</span></div>
+          <h2>Hero Augments That Completely Redefine Champion Roles</h2>
+          <img class="article-banner" src="./assets/guides/guide-08.png" alt="Hero Augments Changing Champion Roles" loading="lazy" onclick="openLb(this.src)" />
+          <ul>
+            <li><strong>Renekton (Rescue Ready):</strong> Converts into an AD Fighter — build <code>Bloodthirster + Titan's + Sterak's</code>, never pure tank items.</li>
+            <li><strong>Elise (Venomous Bite):</strong> Converts into an AP Assassin — build <code>Jeweled Gauntlet + Hand of Justice + Edge of Night</code>.</li>
+            <li><strong>Kennen (Lightning Rod):</strong> AP Assassin carry (<strong>78% Top 4</strong>) with <code>Edge of Night + Hand of Justice + JG</code>.</li>
+            <li><strong>Annie Hero Augment:</strong> Hyper-carry riding Tibbers (<code>JG + Shojin + Rabadon's</code>) paired with 7 Ionic Spark frontline.</li>
+          </ul>
+        </article>
 
-      <!-- GUIDE 10 -->
-      <article class="guide" id="guide-10" data-cat="positioning">
-        <div class="g-head"><span class="g-tag">GUIDE #10</span><span class="g-cat">Endgame &amp; Rolling</span></div>
-        <h2>Endgame Level 8/9/10: Rolling 3★ Carries vs. 5-Cost Exodia</h2>
-        <img class="guide-img" src="./assets/guides/guide-10.png" alt="Endgame 50g to 20g Roll Cycle and Smeech 9-Trait Unlock Guide" loading="lazy" onclick="openLb(this.src)" />
-        <p>
-          Closing out 1st place in Stage 5 and Stage 6 comes down to disciplined gold management and clean bench space when chasing 3★ carries or 5-cost/7-cost legendaries.
-        </p>
-        <ul>
-          <li><strong>Mode A — Top 1 Tempo (Lv8/9 → 3 Core 3★ Carries):</strong> Focus your bench exclusively on your <strong>3 core itemized units</strong> (1 Main Tank + 1 AD/AP Carry + 1 Assassin/Fighter). Keep synergy trait-bots at 2★ (3 copies max) so they never clog your bench, then push Level 10 to cap with an extra trait activator.</li>
-          <li><strong>Mode B — 5-Cost / 7-Cost 3★ Roll Cycle (Lv9 Stage 5-1+):</strong> Roll smoothly down from <strong>50g → 20g</strong>, pause to rebuild interest back to <strong>50g</strong>, then repeat. Drop below 20g (full <strong>0g all-in</strong>) only when HP falls under <strong>30 HP</strong>.</li>
-          <li><strong>Unlock Discipline (Shop Pool Hygiene):</strong> Never unlock high-cost Unlock champions you do not intend to play — every unnecessary unlock dilutes your Level 8–9 shop odds.</li>
-          <li><strong>Unlocking 9-Trait Smeech Safely:</strong> When fielding 9 traits for one round to unlock Smeech, temporarily move your primary carry to the bench (never sell it!), then swap your full combat board back in immediately after the unlock completes.</li>
-        </ul>
-        <div class="callout"><strong>Pro Tip:</strong> When chasing a 5-cost 3★ with 6+ copies already on bench, sell low-copy side legendaries first to focus 100% of your gold and bench slots on the single unit closest to 9/9.</div>
-      </article>
-    </div>
+        <article class="article-card" id="guide-9" data-cat="positioning">
+          <div class="article-meta"><span class="idx">GUIDE 09</span><span class="cat">Challenger Positioning</span></div>
+          <h2>7 Challenger Positioning Rules for Teamfight Tactics Set 19</h2>
+          <img class="article-banner" src="./assets/guides/guide-09.png" alt="Challenger Positioning Diagram" loading="lazy" onclick="openLb(this.src)" />
+          <ul>
+            <li><strong>Isolate Amumu on Row 1:</strong> Leave adjacent hexes empty at combat start to trigger passive bonus Armor &amp; MR.</li>
+            <li><strong>Pair Twisted Fate Next to AD Carry (Row 4):</strong> Adjacent Tango grants +15% Attack Speed, Burn, and 33% Anti-Heal.</li>
+            <li><strong>Choreographer Row Split:</strong> Tanks/Rakan in Rows 1–2 for Shield; damage carries in Rows 3–4 for Damage Amp.</li>
+            <li><strong>Dodge Locke Corner Snipes:</strong> Move your main carry 1–2 hexes inward from <code>r4c7</code> and leave a cheap bait unit in the corner.</li>
+            <li><strong>Angle K'Sante 1 Hex Off Enemy Tank:</strong> Knocks frontline aside to open a direct path to enemy carries.</li>
+          </ul>
+        </article>
 
-    <footer>
-      <div class="footer-links">
-        <a href="./">Home</a>
-        <a href="./privacy.html">Privacy Policy</a>
-        <a href="./terms.html">Terms of Service</a>
-        <a href="mailto:halodae@gmail.com">Contact Support</a>
+        <article class="article-card" id="guide-10" data-cat="positioning">
+          <div class="article-meta"><span class="idx">GUIDE 10</span><span class="cat">Endgame &amp; Rolling</span></div>
+          <h2>Endgame Level 8/9/10: Rolling 3★ Carries vs. 5-Cost Exodia</h2>
+          <img class="article-banner" src="./assets/guides/guide-10.png" alt="Endgame Roll Cycle and Unlock Discipline" loading="lazy" onclick="openLb(this.src)" />
+          <ul>
+            <li><strong>Top 1 Tempo (Lv8/9 → 3 Core 3★ Carries):</strong> Chase 9 copies exclusively on your <strong>3 core itemized units</strong> (Tank + Carry + Assassin); cap trait-bots at 2★ (3 copies) to keep bench space open, then push Lv10.</li>
+            <li><strong>5-Cost / 7-Cost 3★ Cycle (Lv9 Stage 5-1+):</strong> Roll from <strong>50g → 20g</strong>, rebuild to <strong>50g</strong>, repeat. Full <strong>0g all-in</strong> whenever HP drops below <strong>30 HP</strong>.</li>
+            <li><strong>Unlock Shop Hygiene:</strong> Never unlock high-cost units you do not intend to play — unnecessary unlocks dilute Lv8–9 shop odds.</li>
+            <li><strong>Smeech 9-Trait Unlock:</strong> Temporarily bench your main carry for 1 round to fit 9 traits (never sell it!), then re-field immediately after Smeech unlocks.</li>
+          </ul>
+        </article>
       </div>
-      <p>
-        <strong>Legal Disclaimer:</strong> HaloDae TFT Companion isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <span style="color:var(--gold-bright);font-family:'Cinzel',serif;font-weight:700;letter-spacing:0.05em;">HALODAE TFT COMPANION</span>
+        <div class="footer-links">
+          <a href="./">Overview</a>
+          <a href="./privacy.html">Privacy Policy</a>
+          <a href="./terms.html">Terms of Service</a>
+          <a href="mailto:halodae@gmail.com">Contact</a>
+        </div>
+      </div>
+      <p class="footer-legal">
+        HaloDae TFT Companion isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties.
+        Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc. &copy; 2026 HaloDae TFT Companion.
       </p>
-      <p>&copy; 2026 HaloDae TFT Companion · Built for the Teamfight Tactics community.</p>
-    </footer>
-  </div>
+    </div>
+  </footer>
 
   <div id="lb" class="lightbox" onclick="this.classList.remove('open')">
     <img id="lb-img" src="" alt="Guide infographic" />
@@ -369,9 +232,9 @@
     document.addEventListener('keydown', e => { if (e.key === 'Escape') document.getElementById('lb').classList.remove('open'); });
 
     function filterGuides(cat, btn) {
-      document.querySelectorAll('.fbtn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.ftab').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      document.querySelectorAll('.toc-card, article.guide').forEach(el => {
+      document.querySelectorAll('.toc-link, article.article-card').forEach(el => {
         el.style.display = (cat === 'all' || el.dataset.cat === cat) ? '' : 'none';
       });
     }
