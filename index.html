@@ -3,17 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HaloDae TFT Companion — Overwolf In-Game Overlay & Post-Match Analytics</title>
+  <title>HaloDae TFT Companion — Overwolf In-Game Overlay &amp; Post-Match Analytics</title>
   <style>
     :root {
       --bg: #0b1020;
       --card: #121a2e;
+      --card2: #0f172a;
       --border: #243252;
       --text: #e6edf7;
       --muted: #93a4c3;
       --accent: #38bdf8;
       --gold: #fbbf24;
       --green: #4ade80;
+      --purple: #a78bfa;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -22,28 +24,35 @@
       color: var(--text);
       line-height: 1.6;
     }
-    .wrap { max-width: 1040px; margin: 0 auto; padding: 48px 20px 64px; }
-    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 56px; flex-wrap: wrap; gap: 16px; }
-    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.25rem; letter-spacing: 0.3px; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 36px 20px 64px; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 48px; flex-wrap: wrap; gap: 16px;
+      padding-bottom: 18px; border-bottom: 1px solid rgba(36,50,82,0.7);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.2rem; letter-spacing: 0.3px; color: #fff; text-decoration: none; }
+    nav { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-size: 0.9rem; }
+    nav a { color: var(--muted); text-decoration: none; font-weight: 600; }
+    nav a:hover { color: #fff; }
     .badge {
       display: inline-block; padding: 4px 10px; border-radius: 999px;
       background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.4);
       color: var(--accent); font-size: 0.78rem; font-weight: 700;
     }
-    .hero { text-align: center; max-width: 780px; margin: 0 auto 56px; }
-    .hero h1 { font-size: clamp(2rem, 4.5vw, 3.1rem); line-height: 1.15; margin: 16px 0; }
+    .hero { text-align: center; max-width: 800px; margin: 0 auto 52px; }
+    .hero h1 { font-size: clamp(2rem, 4.5vw, 3.05rem); line-height: 1.15; margin: 16px 0; }
     .hero h1 span { color: var(--gold); }
-    .hero p { color: var(--muted); font-size: 1.08rem; margin-bottom: 28px; }
+    .hero p { color: var(--muted); font-size: 1.06rem; margin-bottom: 26px; }
     .cta-row { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
     .btn {
-      display: inline-block; padding: 12px 24px; border-radius: 10px; font-weight: 700;
-      text-decoration: none; transition: transform 0.15s ease, opacity 0.15s ease;
+      display: inline-block; padding: 11px 22px; border-radius: 10px; font-weight: 700;
+      text-decoration: none; transition: transform 0.15s ease, opacity 0.15s ease; cursor: pointer;
     }
-    .btn-primary { background: linear-gradient(135deg, #2563eb, #0284c7); color: #fff; }
+    .btn-primary { background: linear-gradient(135deg, #2563eb, #0284c7); color: #fff; border: none; }
     .btn-ghost { border: 1px solid var(--border); color: var(--text); background: rgba(18,26,46,0.7); }
     .btn:hover { transform: translateY(-1px); opacity: 0.94; }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; margin-bottom: 48px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 18px; margin-bottom: 48px; }
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px;
       padding: 22px;
@@ -51,21 +60,55 @@
     .card h3 { font-size: 1.05rem; margin-bottom: 8px; color: #fff; }
     .card p { font-size: 0.92rem; color: var(--muted); }
 
+    .section-title { font-size: 1.35rem; margin-bottom: 14px; color: #fff; }
+    .section-sub { color: var(--muted); font-size: 0.94rem; margin-bottom: 20px; }
+
     .mockup {
       background: linear-gradient(180deg, #0f172a, #0b1120);
       border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 48px;
     }
     .mockup-hdr {
-      display: flex; justify-content: space-between; align-items: center;
-      border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 18px;
-      font-size: 0.9rem; color: var(--muted);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 18px;
     }
-    .mockup-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .tab-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 7px 14px; border-radius: 8px; border: 1px solid var(--border);
+      background: #121a2e; color: var(--muted); font-size: 0.84rem; font-weight: 700; cursor: pointer;
+    }
+    .tab-btn.active { background: #1d4ed8; border-color: #38bdf8; color: #fff; }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    .comp-switch { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .comp-chip {
+      padding: 6px 12px; border-radius: 8px; border: 1px solid #334155;
+      background: #1e293b; color: #cbd5e1; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+    }
+    .comp-chip.active { border-color: var(--gold); color: var(--gold); background: rgba(251,191,36,0.12); }
+
+    .board-layout { display: grid; grid-template-columns: 1.5fr 1fr; gap: 18px; align-items: start; }
+    @media (max-width: 780px) { .board-layout { grid-template-columns: 1fr; } }
+    .hex-board {
+      background: rgba(15, 23, 42, 0.9); border: 1px solid #1e293b; border-radius: 12px; padding: 16px;
+    }
+    .hex-row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 6px; }
+    .hex-row.offset { padding-left: 18px; }
+    .hex-cell {
+      aspect-ratio: 1 / 0.88; border-radius: 8px; border: 1px solid #26344f;
+      background: #0d1426; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-size: 0.72rem; text-align: center; padding: 4px; color: #475569;
+    }
+    .hex-cell.tank { background: rgba(56,189,248,0.16); border-color: #38bdf8; color: #e0f2fe; font-weight: 700; }
+    .hex-cell.carry { background: rgba(251,191,36,0.16); border-color: #fbbf24; color: #fef3c7; font-weight: 700; }
+    .hex-cell.supp { background: rgba(167,139,250,0.16); border-color: #a78bfa; color: #ede9fe; font-weight: 700; }
+    .hex-role { font-size: 0.62rem; opacity: 0.8; margin-top: 2px; }
+
     .panel {
       background: rgba(15, 23, 42, 0.85); border: 1px solid #1e293b; border-radius: 12px; padding: 16px;
     }
-    .panel-title { font-size: 0.85rem; font-weight: 800; color: var(--gold); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; }
-    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .panel-title { font-size: 0.82rem; font-weight: 800; color: var(--gold); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
     .pill {
       padding: 4px 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 600;
       background: #1e293b; color: #e2e8f0; border: 1px solid #334155;
@@ -73,6 +116,26 @@
     .pill.hi { border-color: #38bdf8; color: #7dd3fc; }
     .pill.ok { border-color: #4ade80; color: #86efac; }
 
+    .item-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+    .item-row { background: #121b30; border: 1px solid #1e293b; border-radius: 10px; padding: 12px; }
+    .item-row strong { display: block; color: #fff; font-size: 0.9rem; margin-bottom: 4px; }
+    .item-row span { font-size: 0.82rem; color: var(--muted); }
+
+    .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .stat-box { background: #121b30; border: 1px solid #1e293b; border-radius: 10px; padding: 14px; text-align: center; }
+    .stat-box .val { font-size: 1.45rem; font-weight: 800; color: var(--gold); }
+    .stat-box .lbl { font-size: 0.78rem; color: var(--muted); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #1e293b; }
+    th { color: var(--accent); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.4px; }
+    td { color: var(--text); }
+    .top4 { color: var(--green); font-weight: 700; }
+
+    .api-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 24px; margin-bottom: 48px; overflow-x: auto;
+    }
     .compliance {
       background: rgba(20, 83, 45, 0.16); border: 1px solid rgba(74, 222, 128, 0.35);
       border-radius: 14px; padding: 24px; margin-bottom: 48px;
@@ -87,104 +150,259 @@
     }
     footer p { margin-bottom: 10px; }
     footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 14px; font-weight: 600; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <div class="brand">
-        <span>⚡ HaloDae TFT Companion</span>
-      </div>
-      <span class="badge">Built for Overwolf App Store · Teamfight Tactics</span>
+      <a class="brand" href="./">⚡ HaloDae TFT Companion</a>
+      <nav>
+        <a href="#features">Features</a>
+        <a href="#preview">Live UI Preview</a>
+        <a href="#riot-api">Riot API Usage</a>
+        <a href="#compliance">Compliance</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms</a>
+      </nav>
     </header>
 
     <section class="hero">
-      <span class="badge">Free · Public · 100% Informational Overlay</span>
+      <span class="badge">Built for Overwolf App Store · Free · 100% Passive Informational Overlay</span>
       <h1>Learn Meta Comps &amp; Review Your <span>Teamfight Tactics</span> Matches</h1>
       <p>
         HaloDae TFT Companion is a lightweight, player-facing Overwolf in-game overlay and post-match analytics companion
-        designed to help TFT players master set mechanics, item crafting, trait breakpoints, and personal performance trends.
+        helping Teamfight Tactics (TFT) players learn set mechanics, meta comps, item crafting recipes, and personal performance trends.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="#features">Explore Features</a>
-        <a class="btn btn-ghost" href="#compliance">Riot &amp; Overwolf Compliance</a>
+        <a class="btn btn-primary" href="#preview">Interactive UI Preview</a>
+        <a class="btn btn-ghost" href="#riot-api">Riot API &amp; Caching Architecture</a>
       </div>
     </section>
 
     <section id="features" class="grid">
       <div class="card">
         <h3>📋 Meta Comp &amp; Positioning Guide</h3>
-        <p>Browse curated meta compositions, frontline/backline positioning references, and champion unlock requirements directly inside a collapsible overlay.</p>
+        <p>Browse curated meta compositions, frontline/backline positioning references, and unit unlock guides inside a collapsible in-game overlay.</p>
       </div>
       <div class="card">
         <h3>⚔️ Item Crafting Cheat Sheet</h3>
-        <p>Quickly reference component recipes, completed item effects, and recommended item builds per champion without alt-tabbing out of the game.</p>
+        <p>Reference component recipes, completed item effects, and recommended builds per champion without alt-tabbing out of the client.</p>
       </div>
       <div class="card">
         <h3>✨ Trait &amp; Augment Reference</h3>
-        <p>View trait breakpoints and general augment role categories (Economy vs. Combat) to learn each TFT set faster.</p>
+        <p>Inspect trait breakpoints and general augment categories (Economy, Combat, Utility) to understand each TFT set faster.</p>
       </div>
       <div class="card">
         <h3>📊 Post-Match Personal Analytics</h3>
-        <p>Powered by official Riot TFT APIs (ACCOUNT-V1, TFT-SUMMONER-V1, TFT-LEAGUE-V1, TFT-MATCH-V1) to track your own recent 20 matches, placements, and rank progress.</p>
+        <p>Uses official Riot TFT APIs (ACCOUNT-V1, TFT-SUMMONER-V1, TFT-LEAGUE-V1, TFT-MATCH-V1) to let players review their own last 20 completed matches after a game ends.</p>
       </div>
     </section>
 
-    <section class="mockup" aria-label="In-Game Overlay Preview">
+    <section id="preview" class="mockup" aria-label="Interactive Companion UI Preview">
       <div class="mockup-hdr">
-        <strong>In-Game Informational Overlay Preview (Collapsible HUD)</strong>
-        <span>Passive Read-Only Reference · Zero Automation</span>
+        <div>
+          <strong>Interactive Companion UI Preview</strong>
+          <div style="font-size:0.8rem;color:var(--muted);">Passive Read-Only Reference · Zero Automation · Manual Player Decisions Only</div>
+        </div>
+        <div class="tab-row">
+          <button class="tab-btn active" onclick="switchTab('board', this)">1. Comp &amp; Positioning Overlay</button>
+          <button class="tab-btn" onclick="switchTab('items', this)">2. Item Cheat Sheet</button>
+          <button class="tab-btn" onclick="switchTab('history', this)">3. Post-Match Analytics</button>
+        </div>
       </div>
-      <div class="mockup-grid">
-        <div class="panel">
-          <div class="panel-title">Target Comp Reference</div>
-          <p style="font-size:0.86rem;color:#94a3b8;">Example late-game board outline &amp; trait breakpoints:</p>
-          <div class="pill-row">
-            <span class="pill hi">Frontline Tanks (Row 1)</span>
-            <span class="pill hi">Backline Carries (Row 4)</span>
-            <span class="pill ok">Trait Breakpoint Tracker</span>
-            <span class="pill">Unlock Requirements</span>
-          </div>
+
+      <!-- TAB 1: Comp & Positioning -->
+      <div id="tab-board" class="tab-pane active">
+        <div class="comp-switch">
+          <button class="comp-chip active" onclick="renderComp('pentakill', this)">Pentakill Mordekaiser (Fast 8/9)</button>
+          <button class="comp-chip" onclick="renderComp('juggernaut', this)">Juggernaut Ashe (Flex AD)</button>
+          <button class="comp-chip" onclick="renderComp('kda', this)">K/DA Ahri (Flex AP)</button>
         </div>
-        <div class="panel">
-          <div class="panel-title">Item Recipe Reference</div>
-          <p style="font-size:0.86rem;color:#94a3b8;">Quick component-to-completed item lookup:</p>
-          <div class="pill-row">
-            <span class="pill">B.F. Sword + Gloves → Infinity Edge</span>
-            <span class="pill">Bow + Rod → Guinsoo's Rageblade</span>
-            <span class="pill">Belt + Vest → Sunfire Cape</span>
+        <div class="board-layout">
+          <div class="hex-board">
+            <div class="panel-title" id="comp-title">Pentakill Mordekaiser — Example 4×7 Positioning</div>
+            <div id="hex-grid"></div>
           </div>
-        </div>
-        <div class="panel">
-          <div class="panel-title">Post-Match History (Riot API)</div>
-          <p style="font-size:0.86rem;color:#94a3b8;">Personal match summary loaded on user opt-in:</p>
-          <div class="pill-row">
-            <span class="pill ok">Avg Placement</span>
-            <span class="pill ok">Top 4 Rate</span>
-            <span class="pill hi">Most Played Traits</span>
-            <span class="pill">Rank &amp; LP Trend</span>
+          <div class="panel">
+            <div class="panel-title">Core Traits &amp; Recommended Builds</div>
+            <p id="comp-desc" style="font-size:0.86rem;color:var(--muted);margin-bottom:10px;"></p>
+            <div class="pill-row" id="comp-traits"></div>
+            <div style="margin-top:14px;font-size:0.82rem;color:var(--gold);font-weight:700;">RECOMMENDED ITEMS (REFERENCE)</div>
+            <div class="pill-row" id="comp-items"></div>
           </div>
         </div>
       </div>
+
+      <!-- TAB 2: Item Cheat Sheet -->
+      <div id="tab-items" class="tab-pane">
+        <div class="item-grid">
+          <div class="item-row">
+            <strong>Infinity Edge (AD Carry)</strong>
+            <span>B.F. Sword + Sparring Gloves · Ability damage can critically strike.</span>
+          </div>
+          <div class="item-row">
+            <strong>Guinsoo's Rageblade (DPS)</strong>
+            <span>Recurve Bow + Needlessly Large Rod · Stacking Attack Speed on attack.</span>
+          </div>
+          <div class="item-row">
+            <strong>Jeweled Gauntlet (AP Carry)</strong>
+            <span>Needlessly Large Rod + Sparring Gloves · Spell critical strikes + AP.</span>
+          </div>
+          <div class="item-row">
+            <strong>Spear of Shojin (Mana Gen)</strong>
+            <span>B.F. Sword + Tear of the Goddess · Bonus Mana per basic attack.</span>
+          </div>
+          <div class="item-row">
+            <strong>Warmog's Armor (Main Tank)</strong>
+            <span>Giant's Belt + Giant's Belt · High flat and percentage bonus Max Health.</span>
+          </div>
+          <div class="item-row">
+            <strong>Gargoyle Stoneplate (Solo Frontline)</strong>
+            <span>Chain Vest + Negatron Cloak · Armor &amp; MR per enemy targeting holder.</span>
+          </div>
+          <div class="item-row">
+            <strong>Sunfire Cape (Anti-Heal Tank)</strong>
+            <span>Chain Vest + Giant's Belt · Burns and applies Wound to nearby enemies.</span>
+          </div>
+          <div class="item-row">
+            <strong>Evenshroud (Armor Sunder)</strong>
+            <span>Negatron Cloak + Giant's Belt · Reduces Armor of nearby enemies.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: Post-Match Analytics -->
+      <div id="tab-history" class="tab-pane">
+        <div class="stats-row">
+          <div class="stat-box"><div class="val">3.45</div><div class="lbl">Avg Placement (Last 20)</div></div>
+          <div class="stat-box"><div class="val" style="color:var(--green);">65%</div><div class="lbl">Top 4 Rate</div></div>
+          <div class="stat-box"><div class="val" style="color:var(--accent);">20%</div><div class="lbl">Win Rate (1st)</div></div>
+          <div class="stat-box"><div class="val">Diamond II</div><div class="lbl">Current Ranked Tier</div></div>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Match</th><th>Placement</th><th>Primary Traits</th><th>Level</th><th>Duration</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>#1 (Cached via TFT-MATCH-V1)</td><td class="top4">1st</td><td>Pentakill 5 · Executioner 3</td><td>Lv 9</td><td>34m 18s</td></tr>
+            <tr><td>#2 (Cached via TFT-MATCH-V1)</td><td class="top4">2nd</td><td>Juggernaut 4 · Sniper 2</td><td>Lv 9</td><td>33m 04s</td></tr>
+            <tr><td>#3 (Cached via TFT-MATCH-V1)</td><td class="top4">4th</td><td>K/DA 5 · Spellweaver 3</td><td>Lv 8</td><td>31m 42s</td></tr>
+            <tr><td>#4 (Cached via TFT-MATCH-V1)</td><td>6th</td><td>Disco 4 · Dazzler 2</td><td>Lv 8</td><td>28m 55s</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="riot-api" class="api-box">
+      <h2 class="section-title">Riot API Usage &amp; Caching Architecture</h2>
+      <p class="section-sub">Designed to minimize Riot API traffic and strictly respect rate limits. All calls are triggered on explicit user opt-in after a match completes.</p>
+      <table>
+        <thead>
+          <tr><th>Riot API Endpoint</th><th>Purpose in HaloDae TFT Companion</th><th>Caching &amp; Refresh Policy</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>ACCOUNT-V1</strong></td><td>Resolve user's Riot ID (Game Name + Tag Line) to PUUID</td><td>Cached locally; refreshed at most once every 10 minutes</td></tr>
+          <tr><td><strong>TFT-SUMMONER-V1</strong></td><td>Display player's own summoner icon and level</td><td>Cached locally; refreshed at most once every 10 minutes</td></tr>
+          <tr><td><strong>TFT-LEAGUE-V1</strong></td><td>Display personal TFT ranked tier, LP, and Top 4 / Win stats</td><td>Cached locally; refreshed at most once every 10 minutes</td></tr>
+          <tr><td><strong>TFT-MATCH-V1</strong></td><td>Fetch last 20 completed matches on user request for post-match review</td><td>Completed match JSON is cached permanently (never re-fetched)</td></tr>
+        </tbody>
+      </table>
     </section>
 
     <section id="compliance" class="compliance">
       <h2>Riot Games &amp; Overwolf Policy Compliance</h2>
       <ul>
-        <li><strong>Strictly Passive Informational UI:</strong> HaloDae TFT Companion never automates gameplay, never clicks or drags inside the client, and provides no scripting or macro features. All in-game decisions and inputs are performed 100% manually by the player.</li>
-        <li><strong>Fair Play Guaranteed:</strong> Does not expose live opponent MMR, win-rates, or private lobby data during active matches.</li>
-        <li><strong>Public &amp; Free Distribution:</strong> Built for public release on the official Overwolf App Store with English and Vietnamese support.</li>
-        <li><strong>Compliant Monetization:</strong> Monetized solely through official Overwolf Ads placed in non-intrusive companion/post-match windows in accordance with Riot Games' In-Game Advertising Policies.</li>
-        <li><strong>Contact:</strong> <a href="mailto:halodae@gmail.com" style="color:#86efac;">halodae@gmail.com</a></li>
+        <li><strong>Strictly Passive Informational UI:</strong> HaloDae TFT Companion provides zero automation, zero scripting, zero macros, and zero auto-clicking. All gameplay decisions and inputs are performed 100% manually by the player.</li>
+        <li><strong>Fair Play Guaranteed:</strong> No live opponent MMR scouting, no private lobby telemetry bridge, and no hidden information exposed during active matches.</li>
+        <li><strong>Public &amp; Free Distribution:</strong> Built for free public release on the official Overwolf App Store with English and Vietnamese localization.</li>
+        <li><strong>Compliant Monetization:</strong> Monetized solely through official Overwolf Ads in non-intrusive companion/post-match windows in compliance with Riot Games' In-Game Advertising Policies.</li>
+        <li><strong>Support &amp; Privacy Contact:</strong> <a href="mailto:halodae@gmail.com" style="color:#86efac;">halodae@gmail.com</a></li>
       </ul>
     </section>
 
     <footer>
+      <div class="footer-links">
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+        <a href="mailto:halodae@gmail.com">Contact Support</a>
+      </div>
       <p>
         <strong>Legal Disclaimer:</strong> HaloDae TFT Companion isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.
       </p>
       <p>&copy; 2026 HaloDae TFT Companion · Built for the Teamfight Tactics community.</p>
     </footer>
   </div>
+
+  <script>
+    const COMPS = {
+      pentakill: {
+        title: "Pentakill Mordekaiser — Example 4×7 Positioning",
+        desc: "Frontline heavy bruiser board anchored by Mordekaiser & Yorick with Karthus backline AP burst.",
+        traits: ["Pentakill 5", "Executioner 3", "Juggernaut 2", "Guardian 2"],
+        items: ["Mordekaiser: Warmog's + Gargoyle + Crown", "Karthus: Shojin + JG + Archangel", "Viego: BT + Sterak's + Titan's"],
+        units: {
+          "0-1": ["Viego", "carry"], "0-2": ["Yorick", "tank"], "0-3": ["Mordekaiser", "tank"], "0-4": ["Garen", "tank"], "0-5": ["Rell", "supp"],
+          "3-1": ["Nidalee", "supp"], "3-5": ["Karthus", "carry"], "3-6": ["Kayle", "supp"]
+        }
+      },
+      juggernaut: {
+        title: "Juggernaut Ashe — Example 4×7 Positioning",
+        desc: "Sturdy Juggernaut frontline buying time for Ashe to ramp Attack Speed in the corner.",
+        traits: ["Juggernaut 4", "Sniper 2", "Guardian 2", "Invoker 2"],
+        items: ["Ashe: Guinsoo + Infinity Edge + Last Whisper", "Zac: Warmog's + Sunfire + Evenshroud", "Annie: Shojin + Morello"],
+        units: {
+          "0-2": ["Taric", "tank"], "0-3": ["Zac", "tank"], "0-4": ["Yorick", "tank"], "0-5": ["Garen", "tank"],
+          "3-0": ["Lulu", "supp"], "3-1": ["Annie", "supp"], "3-6": ["Ashe", "carry"]
+        }
+      },
+      kda: {
+        title: "K/DA Ahri — Example 4×7 Positioning",
+        desc: "Balanced AP burst composition utilizing K/DA hex bonuses for extra HP and AP/AD.",
+        traits: ["K/DA 5", "Spellweaver 3", "Superfan 3", "Guardian 2"],
+        items: ["Ahri: Blue Buff + Nashor's + Rabadon", "Neeko: Warmog's + Gargoyle + Steadfast", "Seraphine: Shojin + Morello"],
+        units: {
+          "0-2": ["Lillia", "tank"], "0-3": ["Neeko", "tank"], "0-4": ["Ekko", "tank"],
+          "2-1": ["Kennen", "supp"], "3-0": ["Seraphine", "supp"], "3-5": ["Lulu", "supp"], "3-6": ["Ahri", "carry"]
+        }
+      }
+    };
+
+    function switchTab(id, btn) {
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function renderComp(key, btn) {
+      if (btn) {
+        document.querySelectorAll('.comp-chip').forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      const c = COMPS[key];
+      document.getElementById('comp-title').textContent = c.title;
+      document.getElementById('comp-desc').textContent = c.desc;
+      document.getElementById('comp-traits').innerHTML = c.traits.map(t => `<span class="pill ok">${t}</span>`).join('');
+      document.getElementById('comp-items').innerHTML = c.items.map(i => `<span class="pill hi">${i}</span>`).join('');
+      let html = '';
+      for (let r = 0; r < 4; r++) {
+        html += `<div class="hex-row ${r % 2 === 1 ? 'offset' : ''}">`;
+        for (let col = 0; col < 7; col++) {
+          const u = c.units[`${r}-${col}`];
+          if (u) {
+            const roleLbl = u[1] === 'tank' ? 'Tank' : (u[1] === 'carry' ? 'Carry' : 'Flex');
+            html += `<div class="hex-cell ${u[1]}"><span>${u[0]}</span><span class="hex-role">${roleLbl}</span></div>`;
+          } else {
+            html += `<div class="hex-cell"></div>`;
+          }
+        }
+        html += '</div>';
+      }
+      document.getElementById('hex-grid').innerHTML = html;
+    }
+    renderComp('pentakill');
+  </script>
 </body>
 </html>
