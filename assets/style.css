@@ -256,14 +256,17 @@ section:last-of-type { border-bottom: none; }
 
 /* Guides Editorial 2-Column Layout */
 .editorial-layout {
-  display: grid; grid-template-columns: 270px 1fr; gap: 36px; align-items: start;
+  display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 36px; align-items: start;
   padding: 40px 0 64px;
 }
-@media (max-width: 940px) { .editorial-layout { grid-template-columns: 1fr; } }
 .toc-sidebar {
-  position: sticky; top: 76px;
+  position: sticky; top: 96px;
   background: var(--bg-elev); border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 18px; max-height: calc(100vh - 96px); overflow-y: auto;
+  padding: 18px; max-height: calc(100vh - 116px); overflow-y: auto;
+}
+@media (max-width: 960px) {
+  .editorial-layout { grid-template-columns: 1fr; gap: 24px; padding: 28px 0 48px; }
+  .toc-sidebar { position: static; top: auto; max-height: none; overflow: visible; }
 }
 .toc-sidebar-title {
   font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; letter-spacing: 0.1em;
